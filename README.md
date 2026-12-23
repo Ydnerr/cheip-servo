@@ -12,7 +12,7 @@
 
 </div>
 
-The browser of Cheip OS is drawn by the shell, in Rust and Slint: the bar, the tabs, the menu. The page itself comes from a program of its own that the shell talks to over a socket. In Cheip OS that is Cheip Web, with WebKit. This is another one, with Servo: all of it in Rust, and in one process.
+The browser of Cheip OS is drawn by the shell, in Rust and Slint: the bar, the tabs, the menu. The page itself comes from a program of its own that the shell talks to over a socket. In Cheip OS that is Cheip Web, with WebKit. This is another one, with Servo, and it is a single process.
 
 It is not a fork of Servo. It is a small program ([`src/`](src)) on top of a release of Servo ([0.9.0](https://github.com/servo/servo/releases/tag/v0.9.0)), with the changes in [`patches/`](patches).
 
@@ -66,7 +66,7 @@ wget -qO- https://raw.githubusercontent.com/Ydnerr/cheip-servo/main/tools/servo-
 
 ## Build
 
-Fork this, open Actions and run Build. It needs no computer of your own: SpiderMonkey, Servo, the tests and the package are all made on GitHub, which costs nothing for a public repository.
+Fork this, open Actions and run Build. It needs no computer of your own: SpiderMonkey, Servo, the tests and the package are all made on GitHub, which costs nothing for a public repository. The first time takes half an hour. After that it goes on from there: a change in `src/` takes a few minutes.
 
 | | |
 |---|---|
