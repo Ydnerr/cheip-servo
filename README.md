@@ -20,7 +20,7 @@ It is not a fork of Servo. It is a small program ([`src/`](src)) on top of a rel
 
 ## Servo or WebKit
 
-A page loaded on one of GitHub's ARM machines, without a GPU. Memory is what the engine has for itself, CPU is all the time that it worked until the page was there.
+A page loaded on one of GitHub's ARM machines, without a GPU. Memory is what the engine has for itself, CPU is all the time that it worked, up to eight seconds after the page was there.
 
 | Page | Servo | WebKit |
 |---|---|---|
