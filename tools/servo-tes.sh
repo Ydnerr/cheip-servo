@@ -1,0 +1,23 @@
+#!/bin/sh
+# Tes cheip-servo, disetir shell tiruan, di container alpine:edge (build.yml): /w = repo,
+# /w/servo-hasil/cheip-servo = programnya. Hasilnya /w/servo-foto/tes.txt, dengan gambar dan log;
+# keluar 1 kalau ada yang gagal.
+set -u
+F=/w/servo-foto; mkdir -p $F
+apk upgrade -q
+apk add -q weston weston-shell-kiosk weston-backend-headless mesa-dri-gallium mesa-egl mesa-gles font-dejavu fontconfig freetype libstdc++ libxkbcommon wayland-libs-client wayland-libs-cursor wayland-libs-egl ca-certificates python3 py3-pillow dbus gst-plugins-good gst-plugins-bad gst-libav ffmpeg || exit 1
+export XDG_RUNTIME_DIR=/tmp/run; mkdir -m 700 $XDG_RUNTIME_DIR
+# dalam titik: 360x612 skala 2 = bagian layar yang didapat sebuah app
+weston --backend=headless --renderer=pixman --width=360 --height=612 --scale=2 --shell=kiosk --socket=servo --idle-time=0 > $F/weston.log 2>&1 &
+sleep 3
+export WAYLAND_DISPLAY=servo XDG_SESSION_TYPE=wayland LIBGL_ALWAYS_SOFTWARE=1
+# nama GPU di HP (Adreno 308): Servo menggambar dengan cara lain di situ (patch 0015), dan cara itu yang dites
+export force_gl_renderer=FD306A
+
+ffmpeg -loglevel error -f lavfi -i testsrc=s=640x360:r=30 -f lavfi -i sine -t 6 -c:v libx264 -pix_fmt yuv420p /tmp/film.mp4
+# laporan yang dipakai di HP, dicoba pada mesin yang sedang dites (busybox yang sama)
+(sleep 3; CHEIP_SERVO=/w/servo-hasil/cheip-servo LAMA=3 sh /w/tools/servo-hp.sh > $F/hp.txt 2>&1) &
+hp=$!
+python3 /w/tools/servo-tes-mesin.py /w/servo-hasil/cheip-servo $F > $F/tes.txt 2>&1; k=$?
+wait $hp; cat $F/tes.txt $F/hp.txt; [ $k = 0 ] || tail -n 40 $F/mesin.log
+exit $k
