@@ -24,11 +24,11 @@ A page loaded on one of GitHub's ARM machines, without a GPU. Memory is what the
 
 | Page | Servo | WebKit |
 |---|---|---|
-| Nothing open | 60 MB | 68 MB |
-| [An article on Wikipedia](https://id.m.wikipedia.org/wiki/Indonesia) | 236 MB, 4.3 s | 211 MB, 3.1 s |
-| [BBC News Indonesia](https://www.bbc.com/indonesia) | 255 MB, 2.7 s | 228 MB, 2.3 s |
-| [detik.com](https://www.detik.com/) | 328 MB, 6.1 s | 213 MB, 10.7 s |
-| [github.com](https://github.com/) | 353 MB, 6.5 s | 668 MB, 8.9 s |
+| Nothing open | 62 MB | 68 MB |
+| [An article on Wikipedia](https://id.m.wikipedia.org/wiki/Indonesia) | 232 MB, 5.5 s | 211 MB, 5.2 s |
+| [BBC News Indonesia](https://www.bbc.com/indonesia) | 253 MB, 4.2 s | 228 MB, 3.9 s |
+| [detik.com](https://www.detik.com/) | 314 MB, 8.8 s | 218 MB, 14.6 s |
+| [github.com](https://github.com/) | 348 MB, 6.4 s | 668 MB, 8.6 s |
 
 A page that never stops moving gets a third of one core at most, until you touch it.
 
